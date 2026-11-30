@@ -212,6 +212,21 @@
                             </select>
                         </div>
                         <div>
+                            <label>اليوم / الجهة:</label>
+                            <select id="adminDayEntity">
+                                <option value="عام">بدون تحديد (عام)</option>
+                                <option value="اليوم الأول">اليوم الأول</option>
+                                <option value="اليوم الثاني">اليوم الثاني</option>
+                                <option value="اليوم الثالث">اليوم الثالث</option>
+                                <option value="اليوم التحضيري">اليوم التحضيري</option>
+                                <option value="المعرض">المعرض</option>
+                                <option value="مسابقات أهالي">مسابقات أهالي</option>
+                                <option value="الأكل">الأكل</option>
+                                <option value="عروض">عروض</option>
+                                <option value="ديكور">ديكور</option>
+                            </select>
+                        </div>
+                        <div>
                             <label>اسم الطالب (الخادم/الأدمن):</label>
                             <input type="text" id="adminRequester" placeholder="اسم الخادم..." required>
                         </div>
@@ -235,11 +250,26 @@
             <div class="form-container" style="background: transparent; border: none; padding: 0; box-shadow: none;">
                 <h3>📋 سجل طلبات الخدام ونواقص المشتريات</h3>
                 <div class="filter-container">
-                    <div style="flex: 1; min-width: 180px;">
+                    <div style="flex: 1; min-width: 170px;">
+                        <label>🗓️ تصفية باليوم / الجهة:</label>
+                        <select id="filterDayEntity" onchange="renderPurchaseTable()">
+                            <option value="الكل">عرض كل الأيام والجهات</option>
+                            <option value="اليوم الأول">اليوم الأول</option>
+                            <option value="اليوم الثاني">اليوم الثاني</option>
+                            <option value="اليوم الثالث">اليوم الثالث</option>
+                            <option value="اليوم التحضيري">اليوم التحضيري</option>
+                            <option value="المعرض">المعرض</option>
+                            <option value="مسابقات أهالي">مسابقات أهالي</option>
+                            <option value="الأكل">الأكل</option>
+                            <option value="عروض">عروض</option>
+                            <option value="ديكور">ديكور</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; min-width: 170px;">
                         <label>🔍 عرض الطلبات لقسم:</label>
                         <select id="filterCategory" onchange="renderPurchaseTable()"><option value="الكل">عرض كل الأقسام</option></select>
                     </div>
-                    <div style="flex: 1; min-width: 180px;">
+                    <div style="flex: 1; min-width: 170px;">
                         <label>📌 تصفية بالحالة:</label>
                         <select id="filterStatus" onchange="renderPurchaseTable()">
                             <option value="الكل">عرض كل الحالات</option>
@@ -268,9 +298,24 @@
         </div>
         <div class="section-body">
             <div class="filter-container">
-                <div style="flex: 2; min-width: 200px;"><label>ابحث (الطالب / المنتج / الرقم):</label><input type="text" id="histSearch" placeholder="اكتب للبحث..." oninput="renderHistory()"></div>
-                <div style="flex: 1; min-width: 160px;"><label>القسم:</label><select id="histCategory" onchange="renderHistory()"><option value="الكل">كل الأقسام</option></select></div>
-                <div style="flex: 1; min-width: 160px;">
+                <div style="flex: 1.5; min-width: 180px;"><label>ابحث (الطالب / المنتج / الرقم):</label><input type="text" id="histSearch" placeholder="اكتب للبحث..." oninput="renderHistory()"></div>
+                <div style="flex: 1; min-width: 150px;">
+                    <label>اليوم / الجهة:</label>
+                    <select id="histDayEntity" onchange="renderHistory()">
+                        <option value="الكل">كل الأيام والجهات</option>
+                        <option value="اليوم الأول">اليوم الأول</option>
+                        <option value="اليوم الثاني">اليوم الثاني</option>
+                        <option value="اليوم الثالث">اليوم الثالث</option>
+                        <option value="اليوم التحضيري">اليوم التحضيري</option>
+                        <option value="المعرض">المعرض</option>
+                        <option value="مسابقات أهالي">مسابقات أهالي</option>
+                        <option value="الأكل">الأكل</option>
+                        <option value="عروض">عروض</option>
+                        <option value="ديكور">ديكور</option>
+                    </select>
+                </div>
+                <div style="flex: 1; min-width: 150px;"><label>القسم:</label><select id="histCategory" onchange="renderHistory()"><option value="الكل">كل الأقسام</option></select></div>
+                <div style="flex: 1; min-width: 150px;">
                     <label>الحالة:</label>
                     <select id="histStatus" onchange="renderHistory()">
                         <option value="الكل">كل الحالات</option>
@@ -294,6 +339,7 @@
 
     </div>
 
+    <script src="config.js" onerror="void 0"></script>
     <script>
         function toggleSection(headerEl) {
             headerEl.classList.toggle('collapsed');
@@ -303,10 +349,16 @@
             }
         }
 
-        const purchaseURL = 'https://script.google.com/macros/s/AKfycbwZOLwntroP8_uXGI2j2z3sGKagwxr3F14MJiIaUF5f6Hly6D0BkosGuo8pJzuv1uZraw/exec'; 
-        const inventoryURL = 'https://script.google.com/macros/s/AKfycbzMZ-4vIawAyFXmcBHsxUauSXIBLD7w27UoFUFuoR0U21nolJgbEAwLNWyAPwPcdAeG0w/exec'; 
+        const purchaseURL = (typeof KAFELA_CONFIG !== 'undefined' && KAFELA_CONFIG.purchaseURL)
+            || 'https://script.google.com/macros/s/AKfycbw4wrb5C9VF7jsFpKoaeymPu8Rf7Wpr1JHcCjuUDPxfg2zDixJ2t7e8Yq9vvGpL2TaS_Q/exec'; 
+        const inventoryURL = (typeof KAFELA_CONFIG !== 'undefined' && KAFELA_CONFIG.inventoryURL)
+            || 'https://script.google.com/macros/s/AKfycbzMZ-4vIawAyFXmcBHsxUauSXIBLD7w27UoFUFuoR0U21nolJgbEAwLNWyAPwPcdAeG0w/exec'; 
         const historyURL = 'https://script.google.com/macros/s/AKfycbxEadAjxysbvSYkCicB1AfmKP--JBPoNNHIwhE605rXk2o-z1pQxEi6PPdAhvWHkV9OSA/exec';
-        const IGNORED_SHEETS = ['Sheet5', 'Sheet6', 'أرشيف_الطلبات', 'المشتريات'];
+        
+        const DEFAULT_CATS = (typeof KAFELA_CONFIG !== 'undefined' && KAFELA_CONFIG.defaultCategories)
+            || ['اكل', 'اكل الاطفال', 'اكل اطفال', 'اكل خدام', 'مكرونة', 'بلاستيكات', 'العاب', 'ديكور', 'شنطه الانبا ابرام', 'ملابس عروض', 'هدوم عروض', 'هدايا', 'عمل فني', 'عمل خدمي'];
+        const IGNORED_SHEETS = (typeof KAFELA_CONFIG !== 'undefined' && KAFELA_CONFIG.ignoredSheets)
+            || ['Sheet5', 'Sheet6', 'أرشيف_الطلبات', 'المشتريات'];
 
         let purchaseDataGlobal = []; 
         let inventoryDataGlobal = [];
@@ -321,6 +373,20 @@
         function errMsg(r) { return r && (r.error || (r.status === 'error' ? (r.message || 'خطأ في السيرفر') : '')); }
 
         document.getElementById('adminDate').value = localToday();
+
+        // تعبئة قوائم الأيام والجهات من ملف config.js الموحد إن وُجد (تشمل عروض وديكور)
+        if (typeof fillDaysDropdown === 'function') {
+            fillDaysDropdown('adminDayEntity', { includeAll: true, allValue: 'عام', allLabel: 'بدون تحديد (عام)' });
+            fillDaysDropdown('filterDayEntity', { includeAll: true, allValue: 'الكل', allLabel: 'عرض كل الأيام والجهات' });
+            fillDaysDropdown('histDayEntity', { includeAll: true, allValue: 'الكل', allLabel: 'كل الأيام والجهات' });
+        }
+
+        function matchesDayEntityFilter(requesterName, selectedDay) {
+            if (!selectedDay || selectedDay === 'الكل') return true;
+            const reqNorm = normAr(requesterName);
+            const tagNorm = normAr(`[${selectedDay}]`);
+            return reqNorm.includes(tagNorm) || reqNorm.startsWith(normAr(selectedDay));
+        }
 
         async function fetchPurchases() {
             const r = await fetch(purchaseURL + "?pass=" + encodeURIComponent(activeToken));
@@ -378,11 +444,12 @@
                 return;
             }
             const sel = document.getElementById('histCategory');
+            const daySel = document.getElementById('histDayEntity').value;
             const stSel = document.getElementById('histStatus').value;
             const q = normAr(document.getElementById('histSearch').value);
 
             const cur = sel.value;
-            const cats = [...new Set(histSource().map(r => r.category).filter(Boolean))];
+            const cats = [...new Set([...DEFAULT_CATS, ...histSource().map(r => r.category).filter(Boolean)])];
             sel.innerHTML = '<option value="الكل">كل الأقسام</option>' + cats.map(c => `<option value="${escH(c)}">${escH(c)}</option>`).join('');
             sel.value = cats.includes(cur) ? cur : 'الكل';
 
@@ -393,6 +460,7 @@
                 const isDone = r.status === 'PO_CONFIRMED' || (!isRej && !isPend && needed <= 0);
                 const isWait = !isRej && !isPend && r.status !== 'PO_CONFIRMED' && needed > 0;
 
+                const matchDay = matchesDayEntityFilter(r.requesterName, daySel);
                 const matchCat = (sel.value === 'الكل' || r.category === sel.value);
                 const matchSearch = (!q || normAr(`${r.requesterName} ${r.item} ${r.contactNumber}`).includes(q));
                 let matchSt = true;
@@ -401,7 +469,7 @@
                 else if (stSel === 'COMPLETED') matchSt = isDone;
                 else if (stSel === 'REJECTED') matchSt = isRej;
 
-                return matchCat && matchSearch && matchSt;
+                return matchDay && matchCat && matchSearch && matchSt;
             });
 
             let bought = 0, waiting = 0, rejected = 0, pending = 0;
@@ -504,7 +572,7 @@
                 catDatalist.innerHTML = '';
                 itemDatalist.innerHTML = '';
                 
-                const categories = new Set();
+                const categories = new Set(DEFAULT_CATS);
                 const groupedData = {};
                 const seenItems = new Set();
 
@@ -713,11 +781,13 @@
         function renderPurchaseTable() {
             renderHistory();
             const tbody = document.getElementById('purchaseTableBody');
+            const dayFilter = document.getElementById('filterDayEntity').value;
             const filterValue = document.getElementById('filterCategory').value;
             const statusFilter = document.getElementById('filterStatus').value;
             tbody.innerHTML = '';
 
             let filteredData = purchaseDataGlobal.filter(row => {
+                const matchDay = matchesDayEntityFilter(row.requesterName, dayFilter);
                 const matchCat = (filterValue === 'الكل' || row.category === filterValue);
                 const needed = parseFloat(row.purchase_qty_needed) || 0;
                 const isPending = row.status === 'PENDING_APPROVAL';
@@ -731,7 +801,7 @@
                 else if (statusFilter === 'COMPLETED') matchStatus = isDone;
                 else if (statusFilter === 'REJECTED') matchStatus = isRejected;
 
-                return matchCat && matchStatus;
+                return matchDay && matchCat && matchStatus;
             });
 
             if (!filteredData || filteredData.length === 0) {
@@ -846,9 +916,15 @@
 
             try {
                 let file = document.getElementById('adminImage').files[0];
+                const dayEntity = document.getElementById('adminDayEntity').value;
+                const rawReq = document.getElementById('adminRequester').value.trim();
+                const formattedReq = (dayEntity && dayEntity !== 'عام' && !rawReq.startsWith('['))
+                    ? `[${dayEntity}] ${rawReq}`
+                    : rawReq;
+
                 let payload = {
                     action: 'add', pass: activeToken, category: document.getElementById('adminCat').value,
-                    requesterName: document.getElementById('adminRequester').value.trim(),
+                    requesterName: formattedReq,
                     contactNumber: document.getElementById('adminContact').value.trim(),
                     item: document.getElementById('adminItem').value.trim(),
                     qty: document.getElementById('adminQty').value,
